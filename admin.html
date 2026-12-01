@@ -1,0 +1,203 @@
+<!-- ==========================================================================
+     ARQUIVO: admin.html
+     Integração futura: verificar a sessão administrativa no servidor:
+     <%
+         if (session.getAttribute("adminLogado") == null) {
+             response.sendRedirect("login.jsp");
+             return;
+         }
+     %>
+     Integração futura: AdminProjetoServlet deverá realizar o gerenciamento dos projetos
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo | PrintVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand-logo">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 3H18V9L14 14H10L6 9V3Z" fill="#F37021"/>
+                    <path d="M10 14H14L12 19L10 14Z" fill="#1E7E48"/>
+                    <rect x="4" y="20" width="16" height="2" rx="1" fill="#1E7E48"/>
+                </svg>
+                Print<span>Verse</span> <small style="font-size: 0.75rem; color: var(--text-muted); margin-left: 6px;">| Admin</small>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Ver Site Público</a></li>
+                    <!-- Integração futura: encerrar a sessão pelo servlet de saída. -->
+                    <li><a href="login.html" class="nav-admin-link">Sair</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 40px 0 64px;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px;">
+            <div>
+                <h1 style="font-family: var(--font-serif); color: var(--green-primary); font-size: 1.8rem;">Gerenciamento de Projetos</h1>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Cadastre, edite, publique ou remova modelos do catálogo.</p>
+            </div>
+            <button type="button" class="btn btn-orange" onclick="abrirModal('modalNovoProjeto')">+ Novo Projeto 3D</button>
+        </div>
+
+        <!-- Tabela dos projetos cadastrados -->
+        <div style="overflow-x: auto; border: 1px solid var(--border-light); border-radius: var(--radius-md);">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Título do Projeto</th>
+                        <th>Categoria</th>
+                        <th>Disponibilidade</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Integração futura: gerar estas linhas a partir da lista de projetos recebida. -->
+                    <tr>
+                        <td>#01</td>
+                        <td><strong>Organizador Modular de Mesa</strong></td>
+                        <td>Organização</td>
+                        <td><span class="badge-status badge-free" style="position: static;">Gratuito</span></td>
+                        <td>Publicado</td>
+                        <td style="display: flex; gap: 8px;">
+                            <button type="button" class="btn btn-outline-green" style="padding: 5px 10px; font-size: 0.8rem;" onclick="abrirModal('modalNovoProjeto')">Editar</button>
+                            <!-- Exclusão segura preparada para envio por POST ao servidor -->
+                            <form action="AdminProjetoServlet" method="POST">
+                                <input type="hidden" name="acao" value="excluir">
+                                <input type="hidden" name="id" value="1">
+                                <button type="submit" class="btn btn-orange" style="padding: 5px 10px; font-size: 0.8rem;">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>#02</td>
+                        <td><strong>Suporte Articulado para Notebook</strong></td>
+                        <td>Ergonomia</td>
+                        <td><span class="badge-status badge-paid" style="position: static;">R$ 25,00</span></td>
+                        <td>Publicado</td>
+                        <td style="display: flex; gap: 8px;">
+                            <button type="button" class="btn btn-outline-green" style="padding: 5px 10px; font-size: 0.8rem;" onclick="abrirModal('modalNovoProjeto')">Editar</button>
+                            <form action="AdminProjetoServlet" method="POST">
+                                <input type="hidden" name="acao" value="excluir">
+                                <input type="hidden" name="id" value="2">
+                                <button type="submit" class="btn btn-orange" style="padding: 5px 10px; font-size: 0.8rem;">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <!-- Final da repetição dos projetos na integração JSP. -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- ======================================================================
+         Modal para cadastrar ou editar projetos
+         Integração futura: enviar os dados e arquivos ao servlet responsável
+         ====================================================================== -->
+    <div id="modalNovoProjeto" class="modal-backdrop">
+        <div class="modal-box" style="max-width: 560px;">
+            <button type="button" class="modal-close" onclick="fecharModal('modalNovoProjeto')">&times;</button>
+            <h2 style="font-family: var(--font-serif); color: var(--green-primary); margin-bottom: 16px;">Cadastrar / Editar Projeto</h2>
+
+            <form action="AdminProjetoServlet" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="acao" value="salvar">
+                <input type="hidden" name="id" value="">
+
+                <div class="form-group">
+                    <label for="adminTitulo">Título do Projeto *</label>
+                    <input type="text" id="adminTitulo" name="titulo" class="form-control" required placeholder="Ex: Suporte Ergonômico para Monitor">
+                </div>
+
+                <div class="form-group">
+                    <label for="adminDescricaoCurta">Descrição Curta *</label>
+                    <input type="text" id="adminDescricaoCurta" name="descricao_curta" class="form-control" required maxlength="255" placeholder="Resumo exibido no catálogo">
+                </div>
+
+                <div class="form-group">
+                    <label for="adminCategoria">Categoria *</label>
+                    <!-- Integração futura: popular as opções a partir da lista de categorias. -->
+                    <select id="adminCategoria" name="categoriaId" class="form-control" required>
+                        <option value="1">Estudantes</option>
+                        <option value="2">Organização</option>
+                        <option value="3">Ergonomia</option>
+                        <option value="4">Sustentabilidade</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminTipo">Tipo de Disponibilidade *</label>
+                    <select id="adminTipo" name="tipoDisponibilidade" class="form-control">
+                        <option value="GRATUITO">Gratuito (Download STL)</option>
+                        <option value="PAGO">Pago (Solicitação de Compra)</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="grupoPrecoAdmin" style="display: none;">
+                    <label for="adminPreco">Valor (R$)</label>
+                    <input type="number" step="0.01" id="adminPreco" name="preco" class="form-control" placeholder="25.00">
+                </div>
+
+                <div class="form-group">
+                    <label for="adminImagem">Imagem de Capa (JPG/PNG) *</label>
+                    <input type="file" id="adminImagem" name="imagem_capa" class="form-control" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="adminStl">Arquivo 3D para Download (.STL / .3MF / .ZIP)</label>
+                    <input type="file" id="adminStl" name="arquivo_download" class="form-control" accept=".stl,.3mf,.zip">
+                </div>
+
+                <div class="form-group">
+                    <label for="adminDescricao">Descrição Completa *</label>
+                    <textarea id="adminDescricao" name="descricao_completa" rows="3" class="form-control" required placeholder="Descreva o projeto, suas dimensões e características..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminFinalidade">Finalidade</label>
+                    <textarea id="adminFinalidade" name="finalidade" rows="2" class="form-control" placeholder="Qual problema ou necessidade o projeto resolve?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminAplicacao">Aplicação Prática</label>
+                    <textarea id="adminAplicacao" name="aplicacao_pratica" rows="2" class="form-control" placeholder="Onde o projeto pode ser utilizado?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="destaque" value="1">
+                        Exibir como projeto em destaque na página inicial
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="publicado" value="1" checked>
+                        Publicado no catálogo
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-green btn-block">Salvar e Publicar Projeto</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-copy">PrintVerse • Painel Administrativo Restrito.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

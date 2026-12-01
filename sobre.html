@@ -1,0 +1,97 @@
+<!-- ==========================================================================
+     ARQUIVO: sobre.html
+     Estrutura preparada para conversão futura em página JSP:
+     banner centralizado e duas colunas com história e imagem
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós | PrintVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand-logo">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 3H18V9L14 14H10L6 9V3Z" fill="#F37021"/>
+                    <path d="M10 14H14L12 19L10 14Z" fill="#1E7E48"/>
+                    <rect x="4" y="20" width="16" height="2" rx="1" fill="#1E7E48"/>
+                </svg>
+                Print<span>Verse</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li class="dropdown">
+                        <a href="catalogo.html">Catálogo ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="catalogo.html?cat=estudantes">Estudantes</a></li>
+                            <li><a href="catalogo.html?cat=organizacao">Organização</a></li>
+                            <li><a href="catalogo.html?cat=ergonomia">Ergonomia</a></li>
+                            <li><a href="catalogo.html?cat=sustentabilidade">Sustentabilidade</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="sobre.html" class="active">Sobre Nós</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><a href="login.html" class="nav-admin-link">Área Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Banner escuro com título centralizado -->
+        <section class="hero-banner-image">
+            <h1>Sobre Nós</h1>
+        </section>
+
+        <!-- Duas colunas: história da equipe e fotografia da impressora 3D -->
+        <section class="section-split">
+            <div class="container">
+                <div class="split-box" style="border: none;">
+                    <div class="split-content">
+                        <h2>Nossa História</h2>
+                        <p>
+                            O <strong>PrintVerse</strong> nasceu como um projeto de extensão universitária no Centro Universitário ENIAC com uma missão clara: aproximar a impressão 3D das necessidades reais de estudantes, educadores e entusiastas da tecnologia.
+                        </p>
+                        <p>
+                            Percebemos que encontrar modelos 3D confiáveis para organização, ergonomia e reaproveitamento de materiais exigia buscas dispersas. Por isso, criamos um catálogo centralizado que distingue de forma transparente opções gratuitas para download e projetos sob encomenda.
+                        </p>
+                        <p>
+                            Incentivamos o uso consciente de filamentos e a economia circular, transformando ideias digitais em objetos úteis para o dia a dia acadêmico e profissional.
+                        </p>
+                        <p>
+                            No <strong>PrintVerse</strong>, acreditamos que a inovação ganha propósito quando se torna acessível — uma camada de cada vez.
+                        </p>
+
+                        <a href="catalogo.html" class="btn btn-outline-green btn-block" style="margin-top: 16px;">CONHEÇA NOSSO CATÁLOGO</a>
+                    </div>
+
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1631541909061-71e349d1f203?auto=format&fit=crop&w=800&q=80"
+                             alt="Impressora 3D em funcionamento"
+                             style="border: 1px solid var(--border-light); width: 100%; aspect-ratio: 1 / 1; object-fit: cover;">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-cta">Entre em contato para mais informações!</p>
+            <div class="footer-socials">
+                <a href="contato.html" title="Contato">✉</a>
+                <a href="#" title="Instagram">📷</a>
+            </div>
+            <hr class="footer-divider">
+            <p class="footer-copy">PrintVerse • Projeto de Extensão Web Standard — Centro Universitário ENIAC.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

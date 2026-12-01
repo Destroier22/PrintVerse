@@ -1,0 +1,154 @@
+<!-- ==========================================================================
+     ARQUIVO: detalhes.html
+     Integração futura: exibir os dados do projeto recebidos pelo servidor
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Projeto | PrintVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand-logo">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 3H18V9L14 14H10L6 9V3Z" fill="#F37021"/>
+                    <path d="M10 14H14L12 19L10 14Z" fill="#1E7E48"/>
+                    <rect x="4" y="20" width="16" height="2" rx="1" fill="#1E7E48"/>
+                </svg>
+                Print<span>Verse</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="catalogo.html" class="active">Catálogo</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><a href="login.html" class="nav-admin-link">Área Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div style="margin-top: 24px;">
+            <a href="catalogo.html" style="color: var(--green-primary); font-weight: 600;">← Voltar ao Catálogo</a>
+        </div>
+
+        <section class="details-grid">
+            <!-- Imagem do Projeto -->
+            <div class="details-image-box">
+                <!-- Integração futura: caminho da imagem fornecido pelo servidor. -->
+                <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=800&q=80" alt="Suporte Articulado para Notebook">
+            </div>
+
+            <!-- Informações Técnicas e Ação -->
+            <div class="details-info">
+                <!-- O tipo de acesso deve escolher a apresentação gratuita ou paga. -->
+                <span class="badge-status badge-paid" style="position: static;">Projeto Pago</span>
+
+                <h1>Suporte Articulado para Notebook</h1>
+                <div class="details-price">R$ 25,00 <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 400;">(Sob encomenda / Arquivo técnico)</span></div>
+
+                <p style="color: var(--text-muted); margin-bottom: 16px;">
+                    Suporte dobrável desenvolvido para elevar a tela do notebook à altura dos olhos, reduzindo a fadiga cervical durante longas jornadas de estudo e programação. Encaixes sem necessidade de parafusos.
+                </p>
+
+                <div class="details-specs">
+                    <p><strong>Categoria:</strong> Ergonomia e Estudos</p>
+                    <p><strong>Finalidade:</strong> Correção postural e ventilação passiva para notebooks de 13" a 17".</p>
+                    <p><strong>Aplicação Prática:</strong> Mesas de estudo, escritórios domésticos e laboratórios acadêmicos.</p>
+                    <p><strong>Material Recomendado:</strong> PLA Reciclado ou PETG (preenchimento 25%).</p>
+                </div>
+
+                <!-- ==============================================================
+                     Lógica de disponibilidade: gratuito ou pago
+                     Exemplo de integração futura:
+                     <c:choose>
+                         <c:when test="${projeto.gratuito}">
+                             <a href="DownloadServlet?id=${projeto.id}" class="btn btn-green btn-block">Baixar Arquivo 3D (STL)</a>
+                         </c:when>
+                         <c:otherwise>
+                             <button type="button" class="btn btn-orange btn-block" onclick="abrirModal('modalCompra')">Solicitar Compra / Informações</button>
+                         </c:otherwise>
+                     </c:choose>
+                     ============================================================== -->
+                <div class="details-actions" style="display: flex; flex-direction: column; gap: 12px; margin-top: 24px;">
+                    <!-- Botão para Projetos Pagos (abre o modal exigido no escopo) -->
+                    <button type="button" class="btn btn-orange btn-block" onclick="abrirModal('modalCompra')">
+                        Solicitar Compra / Demonstrar Interesse
+                    </button>
+
+                    <!-- Exemplo visual do botão quando o projeto for Gratuito -->
+                    <a href="#exemplo-download" class="btn btn-outline-green btn-block" onclick="alert('Em produção (JSP), este botão inicia o download do arquivo .STL pelo servidor Java!')">
+                        Exemplo: Download Direto (Para Projetos Gratuitos)
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         Modal de solicitação de compra, sem pagamento integrado
+         Integração futura: enviar os dados por POST ao servlet responsável
+         ====================================================================== -->
+    <div id="modalCompra" class="modal-backdrop">
+        <div class="modal-box">
+            <button type="button" class="modal-close" onclick="fecharModal('modalCompra')">&times;</button>
+            <h2 style="font-family: var(--font-serif); color: var(--green-primary); margin-bottom: 8px;">Solicitação de Compra</h2>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 18px;">
+                Preencha seus dados abaixo. Nossa equipe entrará em contato para combinar entrega ou envio do projeto.
+            </p>
+
+            <form action="SolicitacaoServlet" method="POST">
+                <!-- ID oculto do projeto selecionado -->
+                <input type="hidden" name="id_projeto" value="2">
+
+                <div class="form-group">
+                    <label>Projeto Selecionado</label>
+                    <input type="text" class="form-control" name="projeto_titulo" value="Suporte Articulado para Notebook (R$ 25,00)" readonly style="background-color: var(--bg-offwhite);">
+                </div>
+
+                <div class="form-group">
+                    <label for="nomeCliente">Seu Nome Completo *</label>
+                    <input type="text" id="nomeCliente" name="nome" class="form-control" required placeholder="Ex: João Paulo">
+                </div>
+
+                <div class="form-group">
+                    <label for="emailCliente">E-mail para Contato *</label>
+                    <input type="email" id="emailCliente" name="email" class="form-control" required placeholder="seuemail@exemplo.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="telefoneCliente">WhatsApp / Telefone</label>
+                    <input type="text" id="telefoneCliente" name="telefone" class="form-control" placeholder="(11) 99999-9999">
+                </div>
+
+                <div class="form-group">
+                    <label for="observacoes">Observações (Cor, quantidade ou dúvidas)</label>
+                    <textarea id="observacoes" name="mensagem" rows="3" class="form-control" placeholder="Ex: Gostaria na cor verde ou preto..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-orange btn-block">Enviar Solicitação</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-cta">Entre em contato para mais informações!</p>
+            <div class="footer-socials">
+                <a href="contato.html" title="Contato">✉</a>
+                <a href="#" title="Instagram">📷</a>
+            </div>
+            <hr class="footer-divider">
+            <p class="footer-copy">PrintVerse • Catálogo de Impressão 3D para Educação, Ergonomia e Sustentabilidade.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

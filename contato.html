@@ -1,0 +1,90 @@
+<!-- ==========================================================================
+     ARQUIVO: contato.html
+     Integração futura: ContatoServlet deverá receber os dados por POST
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato | PrintVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand-logo">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 3H18V9L14 14H10L6 9V3Z" fill="#F37021"/>
+                    <path d="M10 14H14L12 19L10 14Z" fill="#1E7E48"/>
+                    <rect x="4" y="20" width="16" height="2" rx="1" fill="#1E7E48"/>
+                </svg>
+                Print<span>Verse</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="catalogo.html">Catálogo</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="contato.html" class="active">Contato</a></li>
+                    <li><a href="login.html" class="nav-admin-link">Área Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="form-card">
+            <h1 style="font-family: var(--font-serif); color: var(--green-primary); text-align: center; margin-bottom: 8px;">Fale Conosco</h1>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.92rem; margin-bottom: 24px;">
+                Dúvidas sobre projetos, sugestões de novos modelos ou parcerias acadêmicas? Envie sua mensagem.
+            </p>
+
+            <!-- Integração futura: exibir a confirmação enviada pelo servlet. -->
+            <!-- <c:if test="${not empty mensagemSucesso}"><div style="color: green;">${mensagemSucesso}</div></c:if> -->
+
+            <form action="ContatoServlet" method="POST">
+                <div class="form-group">
+                    <label for="nome">Nome *</label>
+                    <input type="text" id="nome" name="nome" class="form-control" required placeholder="Seu nome">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <input type="email" id="email" name="email" class="form-control" required placeholder="seuemail@exemplo.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="assunto">Assunto *</label>
+                    <select id="assunto" name="assunto" class="form-control">
+                        <option value="duvida_projeto">Dúvida sobre um projeto</option>
+                        <option value="encomenda">Orçamento / Encomenda personalizada</option>
+                        <option value="sugestao">Sugestão de novo modelo 3D</option>
+                        <option value="outros">Outros assuntos</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensagem">Mensagem *</label>
+                    <textarea id="mensagem" name="mensagem" rows="4" class="form-control" required placeholder="Escreva sua mensagem..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-green btn-block">Enviar Mensagem</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-cta">Entre em contato para mais informações!</p>
+            <div class="footer-socials">
+                <a href="contato.html" title="Contato">✉</a>
+                <a href="#" title="Instagram">📷</a>
+            </div>
+            <hr class="footer-divider">
+            <p class="footer-copy">PrintVerse • Catálogo de Impressão 3D para Educação, Ergonomia e Sustentabilidade.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

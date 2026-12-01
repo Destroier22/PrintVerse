@@ -1,0 +1,171 @@
+<!-- ==========================================================================
+     ARQUIVO: catalogo.html
+     Integração futura: CatalogoServlet deverá receber filtros por requisição GET
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Projetos | PrintVerse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand-logo">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 3H18V9L14 14H10L6 9V3Z" fill="#F37021"/>
+                    <path d="M10 14H14L12 19L10 14Z" fill="#1E7E48"/>
+                    <rect x="4" y="20" width="16" height="2" rx="1" fill="#1E7E48"/>
+                </svg>
+                Print<span>Verse</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li class="dropdown">
+                        <a href="catalogo.html" class="active">Catálogo ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="catalogo.html?cat=estudantes">Estudantes</a></li>
+                            <li><a href="catalogo.html?cat=organizacao">Organização</a></li>
+                            <li><a href="catalogo.html?cat=ergonomia">Ergonomia</a></li>
+                            <li><a href="catalogo.html?cat=sustentabilidade">Sustentabilidade</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><a href="login.html" class="nav-admin-link">Área Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-solid" style="padding: 42px 20px;">
+            <div class="container">
+                <h1>Catálogo de Projetos 3D</h1>
+                <p>Filtre por categoria ou disponibilidade (arquivos gratuitos para download e peças sob solicitação).</p>
+            </div>
+        </section>
+
+        <section class="section-catalog">
+            <div class="container">
+                <!-- Barra de filtros preparada para integração com parâmetros enviados ao servidor -->
+                <div class="filter-bar">
+                    <div class="filter-group">
+                        <button type="button" class="filter-pill active" data-categoria="todas">Todas</button>
+                        <button type="button" class="filter-pill" data-categoria="estudantes">Estudantes</button>
+                        <button type="button" class="filter-pill" data-categoria="organizacao">Organização</button>
+                        <button type="button" class="filter-pill" data-categoria="ergonomia">Ergonomia</button>
+                        <button type="button" class="filter-pill" data-categoria="sustentabilidade">Sustentabilidade</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <select id="filtroTipo" class="form-control" style="width: auto;" onchange="filtrarCatalogo()">
+                            <option value="todos">Todos os Tipos</option>
+                            <option value="GRATUITO">Apenas Gratuitos</option>
+                            <option value="PAGO">Apenas Pagos</option>
+                        </select>
+                        <input type="text" id="campoBusca" class="search-input" placeholder="Buscar projeto..." onkeyup="filtrarCatalogo()">
+                    </div>
+                </div>
+
+                <!-- ==============================================================
+                     Grade de projetos preparada para dados fornecidos pelo servidor
+                     Exemplo de integração futura:
+                     <c:forEach var="p" items="${listaProjetos}">
+                         <article class="project-card"
+                                  data-titulo="${p.titulo}"
+                                  data-categoria="${p.categoriaSlug}"
+                                  data-tipo="${p.tipoDisponibilidade}">
+                             ...
+                         </article>
+                     </c:forEach>
+                     ============================================================== -->
+                <div class="projects-grid">
+                    <article class="project-card" data-titulo="Organizador Modular de Mesa" data-categoria="organizacao" data-tipo="GRATUITO">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-free">Gratuito</span>
+                            <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=600&q=80" alt="Organizador Modular de Mesa">
+                        </div>
+                        <div class="card-dots"><span class="active"></span><span></span><span></span></div>
+                        <h4 class="card-title">Organizador Modular de Mesa</h4>
+                        <p class="card-meta">Organização • Gratuito</p>
+                        <a href="detalhes.html?id=1" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+
+                    <article class="project-card" data-titulo="Suporte Articulado para Notebook" data-categoria="ergonomia" data-tipo="PAGO">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-paid">R$ 25,00</span>
+                            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=600&q=80" alt="Suporte Articulado para Notebook">
+                        </div>
+                        <div class="card-dots"><span></span><span class="active"></span><span></span></div>
+                        <h4 class="card-title">Suporte Articulado para Notebook</h4>
+                        <p class="card-meta">Ergonomia • R$ 25,00</p>
+                        <a href="detalhes.html?id=2" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+
+                    <article class="project-card" data-titulo="Case para Arduino e Protoboard" data-categoria="estudantes" data-tipo="GRATUITO">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-free">Gratuito</span>
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Case para Arduino">
+                        </div>
+                        <div class="card-dots"><span></span><span></span><span class="active"></span></div>
+                        <h4 class="card-title">Case para Arduino e Protoboard</h4>
+                        <p class="card-meta">Estudantes • Gratuito</p>
+                        <a href="detalhes.html?id=3" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+
+                    <article class="project-card" data-titulo="Vaso Auto-Irrigável Modular" data-categoria="sustentabilidade" data-tipo="GRATUITO">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-free">Gratuito</span>
+                            <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=80" alt="Vaso Auto-Irrigável">
+                        </div>
+                        <div class="card-dots"><span class="active"></span><span></span><span></span></div>
+                        <h4 class="card-title">Vaso Auto-Irrigável Modular</h4>
+                        <p class="card-meta">Sustentabilidade • Gratuito</p>
+                        <a href="detalhes.html?id=4" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+
+                    <article class="project-card" data-titulo="Cortador Reciclador de Garrafa PET" data-categoria="sustentabilidade" data-tipo="PAGO">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-paid">R$ 18,00</span>
+                            <img src="https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=600&q=80" alt="Reciclador PET">
+                        </div>
+                        <div class="card-dots"><span></span><span class="active"></span><span></span></div>
+                        <h4 class="card-title">Cortador Reciclador de Garrafa PET</h4>
+                        <p class="card-meta">Sustentabilidade • R$ 18,00</p>
+                        <a href="detalhes.html?id=5" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+
+                    <article class="project-card" data-titulo="Apoio Ergonômico de Punho" data-categoria="ergonomia" data-tipo="GRATUITO">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-free">Gratuito</span>
+                            <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80" alt="Apoio de Punho">
+                        </div>
+                        <div class="card-dots"><span></span><span></span><span class="active"></span></div>
+                        <h4 class="card-title">Apoio Ergonômico de Punho</h4>
+                        <p class="card-meta">Ergonomia • Gratuito</p>
+                        <a href="detalhes.html?id=6" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-cta">Entre em contato para mais informações!</p>
+            <div class="footer-socials">
+                <a href="contato.html" title="Contato">✉</a>
+                <a href="#" title="Instagram">📷</a>
+            </div>
+            <hr class="footer-divider">
+            <p class="footer-copy">PrintVerse • Catálogo de Impressão 3D para Educação, Ergonomia e Sustentabilidade.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

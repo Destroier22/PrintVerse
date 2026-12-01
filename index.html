@@ -1,0 +1,226 @@
+<!-- ==========================================================================
+     ARQUIVO: index.html
+     Orientação para conversão futura em página JSP:
+     <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+     <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+     ========================================================================== -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintVerse | Soluções Práticas e Sustentáveis em Impressão 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ======================================================================
+         Cabeçalho e barra de navegação: pode ser reutilizado em uma inclusão JSP
+         ====================================================================== -->
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="index.html" class="brand-logo">
+                <!-- Ícone SVG geométrico representando bico de impressão 3D -->
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 3H18V9L14 14H10L6 9V3Z" fill="#F37021"/>
+                    <path d="M10 14H14L12 19L10 14Z" fill="#1E7E48"/>
+                    <rect x="4" y="20" width="16" height="2" rx="1" fill="#1E7E48"/>
+                </svg>
+                Print<span>Verse</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+                    <li class="dropdown">
+                        <a href="catalogo.html">Catálogo ▾</a>
+                        <!-- Integração futura: preencher as categorias recebidas pelo servidor. -->
+                        <ul class="dropdown-menu">
+                            <li><a href="catalogo.html?cat=estudantes">Estudantes</a></li>
+                            <li><a href="catalogo.html?cat=organizacao">Organização</a></li>
+                            <li><a href="catalogo.html?cat=ergonomia">Ergonomia</a></li>
+                            <li><a href="catalogo.html?cat=sustentabilidade">Sustentabilidade</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><a href="catalogo.html" title="Buscar projetos">🔍</a></li>
+                    <li><a href="login.html" class="nav-admin-link">Área Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================================================================
+             1. Banner principal verde com mensagem central
+             ================================================================== -->
+        <section class="hero-solid">
+            <div class="container">
+                <h1>Transformando filamento em soluções práticas e sustentáveis</h1>
+                <p>Catálogo organizado de projetos de impressão 3D gratuitos e sob encomenda para estudos, organização e ergonomia.</p>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             2. Apresentação institucional em duas colunas
+             ================================================================== -->
+        <section class="section-split">
+            <div class="container">
+                <div class="split-box">
+                    <!-- Coluna Esquerda: Card com Logotipo -->
+                    <div class="logo-showcase-card">
+                        <svg width="76" height="76" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 3H18V9L14 14H10L6 9V3Z" fill="#F37021"/>
+                            <path d="M10 14H14L12 19L10 14Z" fill="#1E7E48"/>
+                            <rect x="4" y="20" width="16" height="2" rx="1" fill="#1E7E48"/>
+                        </svg>
+                        <div class="logo-showcase-title">PRINT<span>VERSE</span></div>
+                    </div>
+
+                    <!-- Coluna Direita: Texto Quem Somos + Botão -->
+                    <div class="split-content">
+                        <h2>Quem somos?</h2>
+                        <p>
+                            Nós do <strong>PrintVerse</strong> acreditamos que a impressão 3D pode resolver desafios reais do cotidiano acadêmico e profissional. Reunimos em um único catálogo projetos gratuitos e pagos voltados à organização, ergonomia e reaproveitamento sustentável de materiais.
+                        </p>
+                        <a href="sobre.html" class="btn btn-green btn-block">Saiba Mais</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================================================================
+             3. Destaques dos projetos em grade responsiva
+             ================================================================== -->
+        <section class="section-catalog">
+            <div class="container">
+                <h2 class="section-heading">Conheça nossos projetos!</h2>
+                <hr class="section-divider">
+
+                <!-- CATEGORIA 1: ORGANIZAÇÃO & ESTUDOS -->
+                <h3 class="category-title">Organização &amp; Estudos</h3>
+
+                <!-- Integração futura: substituir os cards abaixo pela lista fornecida pelo servidor:
+                     <c:forEach var="projeto" items="${projetosOrganizacao}">
+                -->
+                <div class="projects-grid">
+                    <!-- Card 1 -->
+                    <article class="project-card">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-free">Gratuito</span>
+                            <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=600&q=80" alt="Organizador Modular de Mesa">
+                        </div>
+                        <div class="card-dots">
+                            <span class="active"></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <!-- Integração futura: título fornecido pelo servidor. -->
+                        <h4 class="card-title">Organizador Modular de Mesa</h4>
+                        <p class="card-meta">Categoria: Organização • STL / 3MF</p>
+                        <!-- Integração futura: link para detalhes pelo identificador do projeto. -->
+                        <a href="detalhes.html?id=1" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="project-card">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-paid">R$ 25,00</span>
+                            <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=600&q=80" alt="Suporte Articulado para Notebook">
+                        </div>
+                        <div class="card-dots">
+                            <span></span><span class="active"></span><span></span>
+                        </div>
+                        <h4 class="card-title">Suporte Articulado para Notebook</h4>
+                        <p class="card-meta">Categoria: Ergonomia • Peça Física / STL</p>
+                        <a href="detalhes.html?id=2" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="project-card">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-free">Gratuito</span>
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Case Protetor para Arduino e Sensores">
+                        </div>
+                        <div class="card-dots">
+                            <span></span><span></span><span class="active"></span>
+                        </div>
+                        <h4 class="card-title">Case para Arduino e Protoboard</h4>
+                        <p class="card-meta">Categoria: Estudantes • STL Gratuito</p>
+                        <a href="detalhes.html?id=3" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+                </div>
+                <!-- Final da repetição dos projetos na integração futura. -->
+
+                <hr class="section-divider">
+
+                <!-- CATEGORIA 2: SUSTENTABILIDADE & ERGONOMIA -->
+                <h3 class="category-title">Sustentabilidade &amp; Reaproveitamento</h3>
+
+                <div class="projects-grid">
+                    <!-- Card 4 -->
+                    <article class="project-card">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-free">Gratuito</span>
+                            <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=80" alt="Vaso Auto-Irrigável Modular">
+                        </div>
+                        <div class="card-dots">
+                            <span class="active"></span><span></span><span></span><span></span>
+                        </div>
+                        <h4 class="card-title">Vaso Auto-Irrigável Modular</h4>
+                        <p class="card-meta">Categoria: Sustentabilidade • STL</p>
+                        <a href="detalhes.html?id=4" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+
+                    <!-- Card 5 -->
+                    <article class="project-card">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-paid">R$ 18,00</span>
+                            <img src="https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=600&q=80" alt="Adaptador de Garrafa PET para Filamento">
+                        </div>
+                        <div class="card-dots">
+                            <span></span><span class="active"></span><span></span><span></span><span></span>
+                        </div>
+                        <h4 class="card-title">Cortador Reciclador de Garrafa PET</h4>
+                        <p class="card-meta">Categoria: Sustentabilidade • Kit Sob Encomenda</p>
+                        <a href="detalhes.html?id=5" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+
+                    <!-- Card 6 -->
+                    <article class="project-card">
+                        <div class="card-image-wrapper">
+                            <span class="badge-status badge-free">Gratuito</span>
+                            <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80" alt="Apoio Ergonômico de Punho">
+                        </div>
+                        <div class="card-dots">
+                            <span></span><span></span><span class="active"></span>
+                        </div>
+                        <h4 class="card-title">Apoio Ergonômico de Punho</h4>
+                        <p class="card-meta">Categoria: Ergonomia • STL Gratuito</p>
+                        <a href="detalhes.html?id=6" class="btn btn-outline-green">Saiba Mais</a>
+                    </article>
+                </div>
+
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="catalogo.html" class="btn btn-orange">Ver Catálogo Completo</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+         Rodapé verde sólido: pode ser reutilizado em uma inclusão JSP
+         ====================================================================== -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-cta">Entre em contato para mais informações!</p>
+            <div class="footer-socials">
+                <a href="contato.html" title="Formulário de Contato">✉</a>
+                <a href="#" title="Instagram PrintVerse">📷</a>
+            </div>
+            <hr class="footer-divider">
+            <p class="footer-copy">PrintVerse • Catálogo de Impressão 3D para Educação, Ergonomia e Sustentabilidade.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
