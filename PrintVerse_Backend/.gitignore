@@ -1,7 +1,0 @@
-target/
-*.class
-*.war
-*.log
-.env
-.vscode/
-.idea/
